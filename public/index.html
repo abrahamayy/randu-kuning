@@ -255,6 +255,11 @@
   .kegiatan-card h3 { font-family: var(--font-body); font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
   .kegiatan-card p { color: var(--ink-2); font-size: .94rem; }
   .kegiatan-card.wide { grid-column: span 3; }
+  .kegiatan-foto { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; margin-bottom: 16px; display: block; }
+  .umkm-foto { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; }
+  .facilities-grid li img { width: 52px; height: 40px; object-fit: cover; border-radius: 8px; flex: none; }
+  .brand-logo { width: 40px; height: 40px; object-fit: contain; flex: none; }
+  .kades-foto { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; }
   .kegiatan-card .sub-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .kegiatan-card .sub-list span { font-size: .86rem; padding: 6px 12px; border-radius: 999px; background: var(--mist); color: var(--navy-900); }
 
@@ -360,6 +365,18 @@
     .hero-anim > *, .hero-panel-wrap, .reveal { opacity: 1; transform: none; }
   }
 </style>
+<script>
+  // Foto: coba .jpg dulu, kalau tidak ada coba .png. Kalau keduanya tidak ada, elemen disembunyikan oleh onerror di HTML.
+  document.addEventListener("error", function (e) {
+    var el = e.target;
+    if (!el || el.tagName !== "IMG") return;
+    if (/\.jpg$/i.test(el.src) && !el.dataset.pngTried) {
+      el.dataset.pngTried = "1";
+      e.stopImmediatePropagation();
+      el.src = el.src.replace(/\.jpg$/i, ".png");
+    }
+  }, true);
+</script>
 </head>
 <body>
 
@@ -367,7 +384,7 @@
 <header class="nav" id="navbar">
   <div class="wrap nav-inner">
     <a href="#beranda" class="brand" aria-label="Kembali ke beranda Dusun Randukuning">
-      <span class="brand-mark" aria-hidden="true">R</span>
+      <img class="brand-logo" src="foto/logo.png" alt="Logo Dusun Randukuning" onerror="this.style.display='none'">
       <span class="brand-text">
         <strong>Randukuning</strong>
         <small>Desa Gondosuli, Muntilan</small>
@@ -482,17 +499,17 @@
 
     <h3 class="subhead reveal">Fasilitas umum</h3>
     <ul class="facilities-grid reveal">
-      <li>Lapangan</li>
-      <li>Masjid Ja'far Shodiq</li>
-      <li>Mushola Randukuning</li>
-      <li>Mushola Al-Falakh</li>
-      <li>Pesantren API Nailul Muna</li>
-      <li>Pondok Pesantren Siril Asror</li>
-      <li>TPQ Ja'far Shodiq</li>
-      <li>TK ABA Randukuning</li>
-      <li>MTs Ma'arif 1 Muntilan</li>
-      <li>Poskamling</li>
-      <li>TPU Randukuning</li>
+      <li><img src="foto/fasilitas/lapangan.jpg" alt="Lapangan" onerror="this.remove()">Lapangan</li>
+      <li><img src="foto/fasilitas/masjid-jafar-shodiq.jpg" alt="Masjid Ja'far Shodiq" onerror="this.remove()">Masjid Ja'far Shodiq</li>
+      <li><img src="foto/fasilitas/mushola-randukuning.jpg" alt="Mushola Randukuning" onerror="this.remove()">Mushola Randukuning</li>
+      <li><img src="foto/fasilitas/mushola-al-falakh.jpg" alt="Mushola Al-Falakh" onerror="this.remove()">Mushola Al-Falakh</li>
+      <li><img src="foto/fasilitas/pesantren-api-nailul-muna.jpg" alt="Pesantren API Nailul Muna" onerror="this.remove()">Pesantren API Nailul Muna</li>
+      <li><img src="foto/fasilitas/pondok-pesantren-siril-asror.jpg" alt="Pondok Pesantren Siril Asror" onerror="this.remove()">Pondok Pesantren Siril Asror</li>
+      <li><img src="foto/fasilitas/tpq-jafar-shodiq.jpg" alt="TPQ Ja'far Shodiq" onerror="this.remove()">TPQ Ja'far Shodiq</li>
+      <li><img src="foto/fasilitas/tk-aba-randukuning.jpg" alt="TK ABA Randukuning" onerror="this.remove()">TK ABA Randukuning</li>
+      <li><img src="foto/fasilitas/mts-maarif-1-muntilan.jpg" alt="MTs Ma'arif 1 Muntilan" onerror="this.remove()">MTs Ma'arif 1 Muntilan</li>
+      <li><img src="foto/fasilitas/poskamling.jpg" alt="Poskamling" onerror="this.remove()">Poskamling</li>
+      <li><img src="foto/fasilitas/tpu-randukuning.jpg" alt="TPU Randukuning" onerror="this.remove()">TPU Randukuning</li>
     </ul>
   </div>
 </section>
@@ -615,27 +632,27 @@
 
     <div class="kegiatan-grid">
       <article class="kegiatan-card reveal">
-        <h3>Kerja bakti</h3>
+        <img class="kegiatan-foto" src="foto/kegiatan/kerja-bakti.jpg" alt="Kerja bakti" onerror="this.remove()"><h3>Kerja bakti</h3>
         <p>Gotong royong bersama warga.</p>
       </article>
       <article class="kegiatan-card reveal">
-        <h3>PKK</h3>
+        <img class="kegiatan-foto" src="foto/kegiatan/pkk.jpg" alt="PKK" onerror="this.remove()"><h3>PKK</h3>
         <p>Kegiatan Pemberdayaan Kesejahteraan Keluarga untuk ibu-ibu warga.</p>
       </article>
       <article class="kegiatan-card reveal">
-        <h3>Posyandu</h3>
+        <img class="kegiatan-foto" src="foto/kegiatan/posyandu.jpg" alt="Posyandu" onerror="this.remove()"><h3>Posyandu</h3>
         <p>Kegiatan pelayanan kesehatan untuk warga.</p>
       </article>
       <article class="kegiatan-card reveal">
-        <h3>Perkumpulan RT</h3>
+        <img class="kegiatan-foto" src="foto/kegiatan/perkumpulan-rt.jpg" alt="Perkumpulan RT" onerror="this.remove()"><h3>Perkumpulan RT</h3>
         <p>Pertemuan warga di tingkat RT.</p>
       </article>
       <article class="kegiatan-card reveal">
-        <h3>Peringatan hari besar</h3>
+        <img class="kegiatan-foto" src="foto/kegiatan/peringatan-hari-besar.jpg" alt="Peringatan hari besar" onerror="this.remove()"><h3>Peringatan hari besar</h3>
         <p>Peringatan hari besar bersama warga.</p>
       </article>
       <article class="kegiatan-card kegiatan-card--religi reveal">
-        <h3>Kegiatan keagamaan</h3>
+        <img class="kegiatan-foto" src="foto/kegiatan/kegiatan-keagamaan.jpg" alt="Kegiatan keagamaan" onerror="this.remove()"><h3>Kegiatan keagamaan</h3>
         <p>Kegiatan rutin keagamaan di dusun.</p>
         <div class="sub-list">
           <span>Nariyahan</span><span>Yasinan</span><span>Hadroh</span><span>Tadarus</span><span>Kajian rutin</span><span>Pengajian tholabul 'ilmi</span>
@@ -670,7 +687,7 @@
       <article class="contact-card reveal">
         <h3>Kepala Dusun Randukuning</h3>
         <div class="contact-row">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          <img class="kades-foto" src="foto/kades.jpg" alt="Foto Kepala Dusun Imam Edi Purwanto" onerror="this.style.display='none'">
           <div><strong>Imam Edi Purwanto</strong>Kepala Dusun Randukuning</div>
         </div>
         <div class="contact-row">
@@ -920,6 +937,10 @@
   var umkmGrid = document.getElementById("umkmGrid");
   var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
 
+  function slugify(s) {
+    return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  }
+
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -941,6 +962,7 @@
     umkmGrid.innerHTML = items.map(function (u, i) {
       return (
         '<article class="umkm-card" style="animation-delay:' + (i * 25) + 'ms">' +
+          '<img class="umkm-foto" src="foto/umkm/' + slugify(u.nama) + '.jpg" alt="' + escapeHtml(u.nama) + '" loading="lazy" onerror="this.remove()">' +
           '<span class="rt-tag">' + escapeHtml(u.rt) + '</span>' +
           '<h3>' + escapeHtml(u.nama) + '</h3>' +
         '</article>'

@@ -75,6 +75,6 @@ create policy "galeri file admin hapus" on storage.objects for delete to authent
 
 -- Isi dengan email Gmail admin (ganti contoh di bawah)
 insert into public.admin_emails (email) values
-  ('mhjabraham@gmail.com'),
-  ('dusunrandukuning@gmail.com')
+  ('admin1@gmail.com'),
+  ('admin2@gmail.com')
 on conflict do nothing;
