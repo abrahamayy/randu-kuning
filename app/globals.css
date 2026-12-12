@@ -35,3 +35,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 }
 .dropzone:hover, .dropzone.over { border-color: #b8914b; background: #f7f1e3; }
 .dropzone p { margin: 0 0 6px; font-weight: 600; color: #0e2141; }
+.row-main { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+.row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.thumb { width: 64px; height: 48px; object-fit: cover; border-radius: 8px; flex: none; }
+.thumb.empty { display: grid; place-items: center; font-size: .72rem; color: #4d5970; background: #f5f7fa; }
